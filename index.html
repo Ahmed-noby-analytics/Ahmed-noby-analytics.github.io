@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,202 +7,356 @@
 <meta name="description" content="Junior Data Analyst portfolio: Power BI, SQL Server, Python and Excel projects in supply chain and e-commerce.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#F2F5F7; --card:#FFFFFF; --ink:#0F2533; --muted:#51667A;
-  --line:#D5DEE5; --blue:#1B5FB8; --amber:#F2B705; --bad:#C8452F;
-}
+:root{--bg:#07060f;--bg2:#100e22;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.11);--tx:#f3f1ff;--mu:#a9a5c9;--a:#7b7bf2;--a2:#b05cf0;--a3:#2fd4c0;--glow:rgba(123,123,242,.30);--btntx:#0b0a18}
+[data-theme=light]{--bg:#f6f5fc;--bg2:#ffffff;--card:rgba(255,255,255,.85);--line:rgba(30,20,90,.13);--tx:#14122b;--mu:#54507a;--a:#5a55d9;--a2:#9b3fd8;--a3:#0c9a8a;--glow:rgba(90,85,217,.22);--btntx:#fff}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font:400 18px/1.6 "Source Sans 3",system-ui,sans-serif}
-h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
-a{color:var(--blue)}
-a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
-nav{display:flex;gap:24px;justify-content:flex-end;padding:20px 0;font-weight:600;font-size:16px}
-nav a{color:var(--ink);text-decoration:none}
-nav a:hover{text-decoration:underline}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.65 "Space Grotesk",system-ui,sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 420px at 12% 8%,var(--glow),transparent 70%),radial-gradient(700px 500px at 88% 45%,rgba(176,92,240,.16),transparent 70%),radial-gradient(500px 400px at 30% 95%,rgba(47,212,192,.10),transparent 70%)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--a3);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
 
-.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding:40px 0 72px}
-.hero h1{font-size:clamp(44px,7vw,76px);font-weight:800;letter-spacing:-.02em}
-.hero .role{font-size:22px;color:var(--blue);font-weight:600;margin:14px 0 18px}
-.hero p{max-width:46ch;color:var(--muted)}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
-.btn.primary{background:var(--ink);color:#fff}
-.btn:hover{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:#05040c;display:grid;place-items:center;transition:opacity .7s,visibility .7s;cursor:pointer}
+#intro.out{opacity:0;visibility:hidden}
+#intro b{font-size:clamp(46px,12vw,120px);font-weight:700;letter-spacing:-.03em;color:#fff;text-shadow:0 0 40px #7b7bf2}
+#intro b.name{background:linear-gradient(90deg,#7b7bf2,#b05cf0,#2fd4c0);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:slam .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes slam{from{transform:scale(1.6);opacity:0}to{transform:scale(1);opacity:1}}
 
-.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px}
-.chart h2{font-size:20px;margin-bottom:4px}
-.chart .sub{font-size:15px;color:var(--muted);margin-bottom:20px}
-.bar{margin:14px 0}
-.bar span{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:6px}
-.track{background:#E6ECF0;height:16px;border-radius:3px;overflow:hidden}
-.fill{height:100%;background:var(--blue);transform-origin:left;animation:grow 1.1s ease-out both}
-.fill.bad{background:var(--bad)}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.chart .src{font-size:14px;color:var(--muted);margin-top:18px}
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;text-decoration:none;font-size:18px}
+.nav ul{display:flex;gap:26px;list-style:none;padding:0;align-items:center}
+.nav a.l{text-decoration:none;font-size:15px;color:var(--mu)}
+.nav a.l:hover{color:var(--tx)}
+#theme{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer;font-size:18px;display:grid;place-items:center}
+#theme:hover{border-color:var(--a)}
 
-section{padding:56px 0;border-top:1px solid var(--line)}
-section>.wrap>h2{font-size:clamp(30px,4vw,40px);margin-bottom:28px}
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:110px 0 90px;position:relative}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.pills span{font-size:13px;padding:5px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.hero h1{font-size:clamp(46px,7.4vw,88px);font-weight:500}
+.hero h1 em{font-style:normal;display:block;background:linear-gradient(90deg,var(--a),var(--a2) 60%,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;padding-bottom:.08em}
+.hero p.lead{color:var(--mu);max-width:44ch;margin:22px 0 30px;font-size:18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:500;font-size:15px;padding:12px 24px;border-radius:8px;border:1px solid var(--line);background:var(--card);transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--a)}
+.btn.p{background:var(--a);border-color:var(--a);color:var(--btntx);box-shadow:0 8px 30px -8px var(--a)}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mu);text-align:center}
+.scroll i{display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(var(--a),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-.projects{display:grid;gap:22px}
-.project{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px;display:grid;grid-template-columns:1fr 1.6fr;gap:28px}
-.project h3{font-size:24px;margin-bottom:10px}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags li{list-style:none;font-size:14px;font-weight:600;background:#E6EEF8;color:var(--blue);padding:3px 10px;border-radius:4px}
-.project dl{display:grid;gap:12px}
-.project dt{font-weight:600}
-.project dd{color:var(--muted)}
-.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:16px}
-.kpis b{font-family:"Bricolage Grotesque",sans-serif;font-size:26px;display:block;line-height:1.1}
-.kpis small{font-size:14px;color:var(--muted)}
-.more{margin-top:22px;color:var(--muted)}
+/* hero art */
+.art{perspective:1000px}
+.card3d{border-radius:18px;padding:2px;background:linear-gradient(135deg,var(--a),transparent 40%,var(--a2));box-shadow:0 30px 80px -30px var(--a);transition:transform .15s;transform-style:preserve-3d}
+.card3d>div{border-radius:16px;background:linear-gradient(160deg,#0d0b1f,#05040c);overflow:hidden}
+[data-theme=light] .card3d>div{background:linear-gradient(160deg,#1b1740,#0c0a24)}
+.art svg{display:block;width:100%;height:auto}
+.fl{animation:fl 6s ease-in-out infinite}.fl2{animation:fl 7.5s ease-in-out infinite reverse}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:up 1.2s cubic-bezier(.2,.9,.3,1) both}
+@keyframes up{from{transform:scaleY(0)}}
+.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2.2s .8s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp 14s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.cell{animation:pl 3.4s ease-in-out infinite}
+@keyframes pl{50%{opacity:.35}}
 
-.about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.skills{display:grid;gap:14px}
-.skills div{border-left:4px solid var(--amber);padding-left:14px}
-.skills b{display:block}
-.skills span{color:var(--muted)}
-.facts p{margin-bottom:14px}
+/* sections */
+section{padding:96px 0}
+.eyebrow{color:var(--a);font-size:14px;font-weight:500;margin-bottom:10px}
+h2{font-size:clamp(32px,4.6vw,52px);font-weight:700;margin-bottom:14px}
+.sub{color:var(--mu);max-width:56ch;margin-bottom:44px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 0 20px}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:22px}
+.stat b{display:block;font-size:clamp(30px,4vw,44px);font-weight:700;background:linear-gradient(90deg,var(--a),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat small{color:var(--mu);font-size:14px}
 
-footer{background:var(--ink);color:#fff;padding:56px 0}
-footer h2{font-size:36px;margin-bottom:12px}
-footer p{color:#B8C6D2;margin-bottom:22px}
-footer .btn{border-color:#fff;color:#fff}
-footer .btn:hover{color:var(--ink)}
+.proj{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:34px;margin-bottom:28px;position:relative;overflow:hidden}
+.proj::after{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-140px;background:radial-gradient(circle,var(--glow),transparent 70%);pointer-events:none}
+.proj h3{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.tags li{font-size:13px;padding:3px 12px;border-radius:99px;background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--a)}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;position:relative;z-index:1}
+dl{display:grid;gap:14px}dt{font-weight:700}dd{color:var(--mu)}
+.kp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-content:start}
+.kp div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg2)}
+.kp b{font-size:24px;display:block;line-height:1.1}.kp small{color:var(--mu);font-size:13px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0 24px;position:relative;z-index:1}
+.shots button{all:unset;cursor:zoom-in;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.shots button:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 20px 50px -20px var(--a)}
+.shots button:focus-visible{outline:3px solid var(--a3)}
+.shots img{display:block;width:100%;height:auto}
+.shots figcaption{font-size:14px;color:var(--mu);margin-top:8px}
+.shots figure{margin:0}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mc{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:24px;transition:transform .25s,border-color .25s}
+.mc:hover{transform:translateY(-5px);border-color:var(--a)}
+.mc h3{font-size:21px;margin-bottom:8px}.mc p{color:var(--mu);font-size:15px}
 
-@media(max-width:760px){
-  .hero,.project,.about{grid-template-columns:1fr}
-  .hero{gap:32px;padding-bottom:48px}
-  nav{justify-content:flex-start;flex-wrap:wrap}
+.sk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sc{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:24px}
+.sc h3{font-size:19px;margin-bottom:12px}
+.sc span{display:inline-block;margin:0 6px 8px 0;font-size:14px;padding:3px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg2)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.about p{color:var(--mu);margin-bottom:14px}
+.cta{text-align:center;border:1px solid var(--line);border-radius:24px;padding:64px 24px;background:linear-gradient(160deg,var(--card),transparent);position:relative;overflow:hidden}
+.cta h2{margin-bottom:10px}.cta p{color:var(--mu);margin-bottom:28px}
+.cta .btns{justify-content:center}
+footer{text-align:center;color:var(--mu);font-size:14px;padding:30px 0 40px}
+
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(3,2,10,.88)}
+dialog img{max-width:96vw;max-height:90vh;border-radius:10px;display:block}
+dialog button{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#000;font-size:20px;cursor:pointer}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .hero,.cols,.about{grid-template-columns:1fr}
+  .hero{padding-top:100px;gap:36px}
+  .stats{grid-template-columns:1fr 1fr}
+  .sk,.mini{grid-template-columns:1fr}
+  .shots{grid-template-columns:1fr}
+  .logo{display:none}.nav ul{gap:14px;width:100%;justify-content:space-between}
+  .scroll{display:none}
 }
-@media(prefers-reduced-motion:reduce){.fill{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.ln{stroke-dashoffset:0}#intro{display:none}}
 </style>
 </head>
 <body>
-<header class="wrap">
-  <nav aria-label="Main">
-    <a href="#projects">Projects</a>
-    <a href="#about">About and skills</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<div id="intro" aria-hidden="true"><b id="introText">36.47M</b></div>
 
-  <div class="hero">
-    <div>
-      <h1>Ahmed Noby</h1>
-      <p class="role">Junior Data Analyst</p>
-      <p>I turn raw supply chain and e-commerce data into dashboards that show why deliveries run late, where money is lost, and what drags ratings down. Business Information Systems graduate based in Luxor, Egypt.</p>
-      <div class="btns">
-        <a class="btn primary" href="#projects">See my projects</a>
-        <a class="btn" href="mailto:ahmednobyanalytics@gmail.com">Email me</a>
-      </div>
-    </div>
-
-    <figure class="chart" aria-label="Chart: average review rating by delivery delay">
-      <h2>Late delivery costs stars</h2>
-      <p class="sub">Average review rating, Olist orders</p>
-      <div class="bar"><span><span>Delivered on time</span><span>4.3 / 5</span></span><div class="track"><div class="fill" style="width:86%"></div></div></div>
-      <div class="bar"><span><span>8+ days late</span><span>1.7 / 5</span></span><div class="track"><div class="fill bad" style="width:34%"></div></div></div>
-      <p class="src">From my Olist Brazilian E-Commerce dashboard (96K delivered orders).</p>
-    </figure>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#home">ahmed.noby</a>
+    <ul>
+      <li><a class="l" href="#home">home</a></li>
+      <li><a class="l" href="#projects">projects</a></li>
+      <li><a class="l" href="#skills">skills</a></li>
+      <li><a class="l" href="#about">about</a></li>
+      <li><a class="l" href="#contact">contact</a></li>
+      <li><button id="theme" aria-label="Switch between day and night mode">☾</button></li>
+    </ul>
   </div>
 </header>
 
 <main>
+<div class="wrap">
+  <div class="hero" id="home">
+    <div>
+      <div class="pills"><span>Power BI</span><span>SQL Server</span><span>Python</span><span>Excel</span></div>
+      <h1>Hello, I’m <em>Ahmed Noby.</em></h1>
+      <p class="lead">A junior data analyst who turns messy supply chain and e-commerce data into dashboards that show why deliveries run late and where money is lost.</p>
+      <div class="btns">
+        <a class="btn p" href="#contact">Get in touch</a>
+        <a class="btn" href="#projects">View projects</a>
+      </div>
+    </div>
+    <div class="art" id="art">
+      <div class="card3d" id="card3d"><div>
+        <svg viewBox="0 0 520 420" role="img" aria-label="Animated illustration of a dashboard with bar chart, donut chart and spreadsheet grid">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:#9b9bff"/><stop offset="1" style="stop-color:#b05cf0"/></linearGradient>
+            <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:#2fd4c0"/><stop offset="1" style="stop-color:#7b7bf2"/></linearGradient>
+            <radialGradient id="sp1" cx=".35" cy=".3"><stop offset="0" stop-color="#e9e6ff"/><stop offset=".5" stop-color="#7b7bf2"/><stop offset="1" stop-color="#1b1445"/></radialGradient>
+            <radialGradient id="sp2" cx=".35" cy=".3"><stop offset="0" stop-color="#d6fff8"/><stop offset=".5" stop-color="#2fd4c0"/><stop offset="1" stop-color="#0b3a46"/></radialGradient>
+            <radialGradient id="sp3" cx=".35" cy=".3"><stop offset="0" stop-color="#ffe3ff"/><stop offset=".5" stop-color="#b05cf0"/><stop offset="1" stop-color="#2a0f48"/></radialGradient>
+          </defs>
+          <g id="stripes" stroke="#7b7bf2" stroke-opacity=".4" stroke-width="2"></g>
+          <g class="fl2"><rect x="108" y="70" width="304" height="204" rx="16" fill="#0a0818" stroke="url(#g1)" stroke-width="3"/>
+            <circle cx="130" cy="90" r="4" fill="#b05cf0"/><circle cx="145" cy="90" r="4" fill="#7b7bf2"/><circle cx="160" cy="90" r="4" fill="#2fd4c0"/>
+            <g id="bars"></g>
+            <path class="ln" pathLength="1" d="M140 218 L190 190 L240 200 L290 160 L340 170 L385 125" fill="none" stroke="#2fd4c0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g class="fl"><circle cx="64" cy="150" r="38" fill="url(#sp1)"/><ellipse cx="64" cy="150" rx="52" ry="12" fill="none" stroke="#9b9bff" stroke-opacity=".6" transform="rotate(-24 64 150)"/></g>
+          <g class="fl2"><circle cx="452" cy="86" r="26" fill="url(#sp3)"/></g>
+          <g class="fl"><circle cx="446" cy="214" r="42" fill="none" stroke="#1b1445" stroke-width="16"/>
+            <circle class="spin" cx="446" cy="214" r="42" fill="none" stroke="url(#g2)" stroke-width="16" stroke-dasharray="120 144" stroke-linecap="round"/>
+            <circle class="spin" cx="446" cy="214" r="42" fill="none" stroke="#b05cf0" stroke-width="16" stroke-dasharray="46 218" stroke-dashoffset="-150" stroke-linecap="round"/></g>
+          <g class="fl2"><circle cx="58" cy="268" r="20" fill="url(#sp2)"/></g>
+          <g id="grid" transform="translate(260 300) scale(1 .5) rotate(45)"></g>
+        </svg>
+      </div></div>
+    </div>
+    <div class="scroll">Scroll to discover<i></i></div>
+  </div>
+
+  <div class="stats rv">
+    <div class="stat"><b data-n="36.47" data-d="2" data-s="M">0</b><small>in sales analyzed (DataCo)</small></div>
+    <div class="stat"><b data-n="180" data-s="K">0</b><small>order rows modeled</small></div>
+    <div class="stat"><b data-n="96" data-s="K">0</b><small>delivered orders (Olist)</small></div>
+    <div class="stat"><b data-n="1000" data-c="1">0</b><small>books scraped with Python</small></div>
+  </div>
+</div>
+
 <section id="projects">
   <div class="wrap">
-    <h2>Projects</h2>
-    <div class="projects">
+    <p class="eyebrow rv">Selected work</p>
+    <h2 class="rv">Projects</h2>
+    <p class="sub rv">Two end-to-end Power BI dashboards. Click any screenshot to enlarge it.</p>
 
-      <article class="project">
-        <div>
-          <h3>DataCo Supply Chain Performance Dashboard</h3>
-          <ul class="tags"><li>Power BI</li><li>Power Query</li><li>DAX</li></ul>
+    <article class="proj rv">
+      <h3>DataCo Supply Chain Performance Dashboard</h3>
+      <ul class="tags"><li>Power BI</li><li>Power Query</li><li>DAX</li><li>Data modeling</li></ul>
+      <div class="cols">
+        <dl>
+          <div><dt>Problem</dt><dd>54.8% of orders were late and 18.72% of order lines lost money, with no single view of sales, delivery, and profit.</dd></div>
+          <div><dt>What I built</dt><dd>A 4-page dashboard on about 180K order rows (2015 to 2017). It shows that late delivery is a shipping-mode problem, not a regional one: First Class is scheduled at 1 day but takes about 2, and is late 95.3% of the time.</dd></div>
+          <div><dt>What I recommend</dt><dd>Reset the promised delivery times for First Class and Second Class, and track late delivery by shipping mode as a standing KPI.</dd></div>
+        </dl>
+        <div class="kp">
+          <div><b>36.47M</b><small>sales</small></div>
+          <div><b>10.79%</b><small>margin</small></div>
+          <div><b>95.3%</b><small>First Class late</small></div>
         </div>
-        <div>
-          <dl>
-            <div><dt>Problem</dt><dd>54.8% of orders were late and 18.72% of order lines lost money, with no single view of sales, delivery, and profit.</dd></div>
-            <div><dt>What I built</dt><dd>A 4-page dashboard on about 180K order rows. It shows that late delivery is a shipping-mode issue: First Class orders were 95.3% late.</dd></div>
-          </dl>
-          <div class="kpis">
-            <div><b>36.47M</b><small>in sales</small></div>
-            <div><b>10.79%</b><small>profit margin</small></div>
-            <div><b>95.3%</b><small>First Class late</small></div>
-          </div>
-        </div>
-      </article>
+      </div>
+      <div class="shots">
+        <figure><button type="button" data-zoom="dataco-overview.jpg" aria-label="Enlarge DataCo overview screenshot"><img src="dataco-overview.jpg" alt="DataCo overview page with sales, profit, margin, orders and late delivery KPIs" loading="lazy"></button><figcaption>Overview: sales, profit, markets</figcaption></figure>
+        <figure><button type="button" data-zoom="dataco-delivery.jpg" aria-label="Enlarge DataCo delivery screenshot"><img src="dataco-delivery.jpg" alt="DataCo delivery page showing late delivery by region and shipping mode" loading="lazy"></button><figcaption>Delivery: late rate by region and shipping mode</figcaption></figure>
+      </div>
+      <div class="btns">
+        <a class="btn p" href="https://app.powerbi.com/view?r=eyJrIjoiY2U2MjAzMmMtNzZmYy00MjkxLTlkMDgtNTQ1NzI5MzY0ZjYyIiwidCI6IjJiYjZlNWJjLWMxMDktNDdmYi05NDMzLWMxYzZmNGZhMzNmZiIsImMiOjl9&amp;embedImagePlaceholder=true&amp;pageName=858e5d6470bea5229d38" target="_blank" rel="noopener">Open the live dashboard</a>
+        <a class="btn" href="https://github.com/Ahmed-noby-analytics/DataCo-Supply-Chain-Performance-Dashboard" target="_blank" rel="noopener">Read the full write-up</a>
+      </div>
+    </article>
 
-      <article class="project">
-        <div>
-          <h3>Olist Brazilian E-Commerce Dashboard</h3>
-          <ul class="tags"><li>Power BI</li><li>Power Query</li><li>DAX</li><li>Star schema</li></ul>
+    <article class="proj rv">
+      <h3>Olist Brazilian E-Commerce Dashboard</h3>
+      <ul class="tags"><li>Power BI</li><li>Power Query</li><li>DAX</li><li>Star schema</li><li>What-if parameter</li></ul>
+      <div class="cols">
+        <dl>
+          <div><dt>Problem</dt><dd>Late deliveries hurt customer satisfaction, and the late rate rose from 5.65% in 2017 to 7.73% in 2018.</dd></div>
+          <div><dt>What I built</dt><dd>A star-schema dashboard on 96K delivered orders, with sales, delivery, and products pages plus a what-if scenario page. Ratings fall from about 4.3 stars on time to about 1.7 when orders are 8+ days late.</dd></div>
+          <div><dt>What I recommend</dt><dd>Contact customers whose orders are likely to be late, review how estimated delivery dates are set, and plan carrier capacity before peak season.</dd></div>
+        </dl>
+        <div class="kp">
+          <div><b>13.22M</b><small>sales</small></div>
+          <div><b>96K</b><small>orders</small></div>
+          <div><b>1.7★</b><small>when 8+ days late</small></div>
         </div>
-        <div>
-          <dl>
-            <div><dt>Problem</dt><dd>Late deliveries hurt customer satisfaction, and the late rate rose from 5.65% in 2017 to 7.73% in 2018.</dd></div>
-            <div><dt>What I built</dt><dd>A star-schema dashboard on 96K delivered orders. It shows ratings falling from about 4.3 stars on time to about 1.7 when orders are 8+ days late.</dd></div>
-          </dl>
-          <div class="kpis">
-            <div><b>96K</b><small>delivered orders</small></div>
-            <div><b>13.22M</b><small>in sales</small></div>
-            <div><b>7.73%</b><small>late rate in 2018</small></div>
-          </div>
-        </div>
-      </article>
+      </div>
+      <div class="shots">
+        <figure><button type="button" data-zoom="olist-sales.jpg" aria-label="Enlarge Olist sales screenshot"><img src="olist-sales.jpg" alt="Olist sales page with monthly sales, top categories and freight share by state" loading="lazy"></button><figcaption>Sales: monthly trend, categories, freight by state</figcaption></figure>
+        <figure><button type="button" data-zoom="olist-delivery.jpg" aria-label="Enlarge Olist delivery screenshot"><img src="olist-delivery.jpg" alt="Olist delivery page with late delivery trend and average rating by delay group" loading="lazy"></button><figcaption>Delivery: late rate and rating by delay group</figcaption></figure>
+      </div>
+      <div class="btns">
+        <a class="btn p" href="https://app.powerbi.com/view?r=eyJrIjoiNWY1OTZiYTItNDgzYS00NzBlLWI2MmEtMWUxMmY1MjYwYTBkIiwidCI6IjJiYjZlNWJjLWMxMDktNDdmYi05NDMzLWMxYzZmNGZhMzNmZiIsImMiOjl9&amp;embedImagePlaceholder=true" target="_blank" rel="noopener">Open the live dashboard</a>
+        <a class="btn" href="https://github.com/Ahmed-noby-analytics/Olist-Brazilian-E-Commerce" target="_blank" rel="noopener">Read the full write-up</a>
+      </div>
+    </article>
 
-      <article class="project">
-        <div>
-          <h3>Books Web Scraping and Analysis</h3>
-          <ul class="tags"><li>Python</li><li>BeautifulSoup</li><li>Pandas</li><li>Matplotlib</li></ul>
-        </div>
-        <div>
-          <dl>
-            <div><dt>Problem</dt><dd>Book price and rating data was only available across 50 web pages.</dd></div>
-            <div><dt>What I built</dt><dd>Scraped 1,000 books with BeautifulSoup, cleaned them with Pandas, and built 4 charts. Price and rating showed no meaningful link (0.03 correlation).</dd></div>
-          </dl>
-          <div class="kpis">
-            <div><b>1,000</b><small>books scraped</small></div>
-            <div><b>0.03</b><small>price vs rating correlation</small></div>
-          </div>
-        </div>
-      </article>
+    <div class="mini rv">
+      <div class="mc"><h3>Books Web Scraping</h3><p>Scraped 1,000 books across 50 pages with BeautifulSoup, cleaned them with Pandas, and built 4 charts. Price and rating showed no meaningful link (0.03 correlation).</p></div>
+      <div class="mc"><h3>Electronics Retailer in Excel</h3><p>A Global Electronics Retailer dashboard built with Power Pivot and DAX.</p></div>
+      <div class="mc"><h3>T-SQL and HR Analytics</h3><p>SQL Server analysis with JOINs, CTEs, and window functions, plus an HR Analytics project.</p></div>
     </div>
-    <p class="more">Also built: a Global Electronics Retailer Excel dashboard (Power Pivot, DAX), T-SQL analysis with JOINs, CTEs and window functions, and an HR Analytics project. I also built the data visualization side of a 3-page dashboard with a team at Sudan Digital.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow rv">What I work with</p>
+    <h2 class="rv">Skills</h2>
+    <div class="sk rv">
+      <div class="sc"><h3>Visualization and BI</h3><span>Power BI</span><span>Power Query</span><span>DAX</span><span>Data modeling</span></div>
+      <div class="sc"><h3>SQL and databases</h3><span>SQL Server (T-SQL)</span><span>PostgreSQL</span><span>JOINs</span><span>CTEs</span><span>Window functions</span></div>
+      <div class="sc"><h3>Spreadsheets</h3><span>Excel</span><span>PivotTables</span><span>Power Pivot</span><span>XLOOKUP</span><span>Google Sheets</span></div>
+      <div class="sc"><h3>Python and automation</h3><span>Pandas</span><span>Matplotlib</span><span>Seaborn</span><span>BeautifulSoup</span><span>Google Apps Script</span></div>
+      <div class="sc"><h3>Analysis</h3><span>Data cleaning</span><span>Validation</span><span>EDA</span><span>KPI analysis</span></div>
+      <div class="sc"><h3>Learning now</h3><span>Looker Studio</span></div>
+    </div>
   </div>
 </section>
 
 <section id="about">
   <div class="wrap about">
-    <div class="facts">
-      <h2>About</h2>
+    <div class="rv">
+      <p class="eyebrow">About me</p>
+      <h2>Based in Luxor, Egypt</h2>
+    </div>
+    <div class="rv">
       <p>I graduated in 2026 with a Bachelor of Business Information Systems (Very Good) from the Higher Institute for Specific Studies, Nazlet El-Batran.</p>
-      <p>I taught myself Excel, Power BI, SQL, and Python, and I hold an ICDL certificate from Cairo University. I am learning Looker Studio now.</p>
+      <p>I taught myself Excel, Power BI, SQL, and Python, and I hold an ICDL certificate from Cairo University. I also built the data visualization side of a 3-page dashboard with a team at Sudan Digital.</p>
       <p>Languages: Arabic (native), English (beginner, improving).</p>
     </div>
-    <div class="skills">
-      <h2 style="font-size:clamp(30px,4vw,40px);margin-bottom:14px">Skills</h2>
-      <div><b>Visualization and BI</b><span>Power BI, Power Query, DAX, data modeling</span></div>
-      <div><b>SQL and databases</b><span>SQL Server (T-SQL), PostgreSQL, JOINs, subqueries, CTEs, window functions</span></div>
-      <div><b>Spreadsheets</b><span>Excel (PivotTables, Power Pivot, XLOOKUP, VLOOKUP), Google Sheets</span></div>
-      <div><b>Python and automation</b><span>Pandas, Matplotlib, Seaborn, BeautifulSoup, Google Apps Script</span></div>
-      <div><b>Analysis</b><span>Data cleaning, validation, exploratory analysis, KPI analysis</span></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta rv">
+      <h2>Let’s work together</h2>
+      <p>I’m open to junior data analyst roles: on-site, hybrid, or remote.</p>
+      <div class="btns">
+        <a class="btn p" href="mailto:ahmednobyanalytics@gmail.com">ahmednobyanalytics@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/ahmed-noby-analytics" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Ahmed-noby-analytics" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
   </div>
 </section>
 </main>
+<footer>© 2026 Ahmed Noby</footer>
 
-<footer id="contact">
-  <div class="wrap">
-    <h2>Let’s talk</h2>
-    <p>I’m open to junior data analyst roles: on-site, hybrid, or remote.</p>
-    <div class="btns">
-      <a class="btn" href="mailto:ahmednobyanalytics@gmail.com">ahmednobyanalytics@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/ahmed-noby-analytics" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/Ahmed-noby-analytics" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-</footer>
+<dialog id="lb"><button type="button" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""></dialog>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+
+/* hero art */
+var st=$('#stripes');for(var i=0;i<9;i++){el('line',{x1:30,x2:300,y1:52+i*9,y2:52+i*9},st)}
+var bars=$('#bars'),h=[50,80,64,104,88,126],cols=['#7b7bf2','#9b6cf2','#b05cf0','#7b7bf2','#2fd4c0','#b05cf0'];
+h.forEach(function(v,i){var r=el('rect',{x:140+i*44,y:238-v,width:30,height:v,rx:5,fill:cols[i],opacity:.9,'class':'bar'},bars);r.style.animationDelay=(.15*i)+'s'});
+var gr=$('#grid'),pal=['#21a366','#7b7bf2','#b05cf0','#2fd4c0','#1b1445'];
+for(var y=0;y<6;y++)for(var x=0;x<6;x++){var c=el('rect',{x:x*26,y:y*26,width:22,height:22,rx:3,fill:(x===0||y===0)?'#21a366':pal[(x*3+y*2)%5],opacity:(x===0||y===0)?1:.85,'class':'cell'},gr);c.style.animationDelay=((x+y)*.28)+'s'}
+
+/* tilt */
+var card=$('#card3d'),art=$('#art');
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+art.addEventListener('mousemove',function(e){var r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg)'});
+art.addEventListener('mouseleave',function(){card.style.transform=''})}
+
+/* theme */
+var root=document.documentElement,tb=$('#theme');
+function setTheme(t){root.setAttribute('data-theme',t);tb.textContent=t==='dark'?'☾':'☀';tb.setAttribute('aria-label',t==='dark'?'Switch to day mode':'Switch to night mode')}
+var saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
+setTheme(saved||'dark');
+tb.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';setTheme(n);try{localStorage.setItem('theme',n)}catch(e){}});
+
+/* reveal + counters */
+function count(e){var n=parseFloat(e.dataset.n),d=parseInt(e.dataset.d||0),s=e.dataset.s||'',c=e.dataset.c,t0=null;
+function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1),v=n*(1-Math.pow(1-p,3));e.textContent=(c?Math.round(v).toLocaleString('en-US'):v.toFixed(d))+s;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+var rv=$$('.rv');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');$$('[data-n]',en.target).forEach(count);io.unobserve(en.target)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}
+else{rv.forEach(function(e){e.classList.add('in');$$('[data-n]',e).forEach(count)})}
+
+/* lightbox */
+var lb=$('#lb'),lbi=$('#lbi');
+$$('[data-zoom]').forEach(function(b){b.addEventListener('click',function(){lbi.src=b.dataset.zoom;lbi.alt=$('img',b).alt;if(lb.showModal)lb.showModal();else lb.setAttribute('open','')})});
+$('#lbx').addEventListener('click',function(){lb.close()});
+lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+
+/* intro */
+var intro=$('#intro'),it=$('#introText');
+function end(){intro.classList.add('out');setTimeout(function(){intro.style.display='none'},800)}
+var seen=false;try{seen=sessionStorage.getItem('intro')}catch(e){}
+if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){intro.style.display='none'}
+else{try{sessionStorage.setItem('intro','1')}catch(e){}
+var w=['36.47M','54.8%','96K','4.3★','1.7★','180K','95.3%'],k=0,iv=setInterval(function(){k++;if(k<w.length){it.textContent=w[k]}else{clearInterval(iv);it.textContent='AHMED NOBY';it.className='name';setTimeout(end,900)}},170);
+intro.addEventListener('click',function(){clearInterval(iv);end()})}
+})();
+</script>
 </body>
 </html>
