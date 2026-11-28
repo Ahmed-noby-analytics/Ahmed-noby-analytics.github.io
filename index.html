@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ahmed Noby | Junior Data Analyst</title>
 <meta name="description" content="Junior Data Analyst portfolio: Power BI, SQL Server, Python and Excel projects in supply chain and e-commerce.">
+<meta name="theme-color" content="#07060f">
+<meta property="og:title" content="Ahmed Noby | Junior Data Analyst">
+<meta property="og:description" content="Power BI, SQL Server, Python and Excel projects in supply chain and e-commerce.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -12,8 +17,9 @@
 :root{--bg:#07060f;--bg2:#100e22;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.11);--tx:#f3f1ff;--mu:#a9a5c9;--a:#7b7bf2;--a2:#b05cf0;--a3:#2fd4c0;--glow:rgba(123,123,242,.30);--btntx:#0b0a18}
 [data-theme=light]{--bg:#f6f5fc;--bg2:#ffffff;--card:rgba(255,255,255,.85);--line:rgba(30,20,90,.13);--tx:#14122b;--mu:#54507a;--a:#5a55d9;--a2:#9b3fd8;--a3:#0c9a8a;--glow:rgba(90,85,217,.22);--btntx:#fff}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);font:400 17px/1.65 "Space Grotesk",system-ui,sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.65 "Space Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
+body.lock{overflow:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 420px at 12% 8%,var(--glow),transparent 70%),radial-gradient(700px 500px at 88% 45%,rgba(176,92,240,.16),transparent 70%),radial-gradient(500px 400px at 30% 95%,rgba(47,212,192,.10),transparent 70%)}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--a3);outline-offset:3px}
@@ -25,15 +31,16 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
 #intro.out{opacity:0;visibility:hidden}
 #intro b{font-size:clamp(46px,12vw,120px);font-weight:700;letter-spacing:-.03em;color:#fff;text-shadow:0 0 40px #7b7bf2}
 #intro b.name{background:linear-gradient(90deg,#7b7bf2,#b05cf0,#2fd4c0);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:slam .5s cubic-bezier(.2,1.4,.4,1)}
+#intro small{position:absolute;bottom:28px;color:#8b88ad;font-size:13px}
 @keyframes slam{from{transform:scale(1.6);opacity:0}to{transform:scale(1);opacity:1}}
 
 /* nav */
-header{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(7,6,15,.7);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font-weight:700;text-decoration:none;font-size:18px}
 .nav ul{display:flex;gap:26px;list-style:none;padding:0;align-items:center}
-.nav a.l{text-decoration:none;font-size:15px;color:var(--mu)}
-.nav a.l:hover{color:var(--tx)}
+.nav a.l{text-decoration:none;font-size:15px;color:var(--mu);transition:color .2s}
+.nav a.l:hover,.nav a.l.on{color:var(--tx)}
 #theme{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer;font-size:18px;display:grid;place-items:center}
 #theme:hover{border-color:var(--a)}
 
@@ -81,21 +88,23 @@ h2{font-size:clamp(32px,4.6vw,52px);font-weight:700;margin-bottom:14px}
 
 .proj{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:34px;margin-bottom:28px;position:relative;overflow:hidden}
 .proj::after{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-140px;background:radial-gradient(circle,var(--glow),transparent 70%);pointer-events:none}
-.proj h3{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
-.tags li{font-size:13px;padding:3px 12px;border-radius:99px;background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--a)}
+.proj h3{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px;position:relative;z-index:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none;position:relative;z-index:1}
+.tags li{font-size:13px;padding:3px 12px;border-radius:99px;background:rgba(123,123,242,.16);background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--a)}
 .cols{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;position:relative;z-index:1}
-dl{display:grid;gap:14px}dt{font-weight:700}dd{color:var(--mu)}
+dl{display:grid;gap:14px}dt{font-weight:700}dd{color:var(--mu);margin:0}
 .kp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-content:start}
 .kp div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg2)}
 .kp b{font-size:24px;display:block;line-height:1.1}.kp small{color:var(--mu);font-size:13px}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0 24px;position:relative;z-index:1}
-.shots button{all:unset;cursor:zoom-in;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.shots figure{margin:0}
+.shots button{all:unset;cursor:zoom-in;display:block;width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);min-height:120px;transition:transform .3s,box-shadow .3s}
 .shots button:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 20px 50px -20px var(--a)}
 .shots button:focus-visible{outline:3px solid var(--a3)}
 .shots img{display:block;width:100%;height:auto}
 .shots figcaption{font-size:14px;color:var(--mu);margin-top:8px}
-.shots figure{margin:0}
+.shots figure.miss button{cursor:default;display:grid;place-items:center;aspect-ratio:16/9;color:var(--mu);font-size:14px;text-align:center;padding:16px}
+.shots figure.miss img{display:none}
 .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .mc{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:24px;transition:transform .25s,border-color .25s}
 .mc:hover{transform:translateY(-5px);border-color:var(--a)}
@@ -112,13 +121,15 @@ dl{display:grid;gap:14px}dt{font-weight:700}dd{color:var(--mu)}
 .cta .btns{justify-content:center}
 footer{text-align:center;color:var(--mu);font-size:14px;padding:30px 0 40px}
 
-dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;overflow:visible;margin:auto}
 dialog::backdrop{background:rgba(3,2,10,.88)}
 dialog img{max-width:96vw;max-height:90vh;border-radius:10px;display:block}
-dialog button{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#000;font-size:20px;cursor:pointer}
+dialog button{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#000;font-size:22px;line-height:1;cursor:pointer}
 
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
 .rv.in{opacity:1;transform:none}
+.nojs .rv{opacity:1;transform:none}
+.nojs #intro{display:none}
 
 @media(max-width:860px){
   .hero,.cols,.about{grid-template-columns:1fr}
@@ -126,14 +137,16 @@ dialog button{position:absolute;top:8px;right:8px;width:38px;height:38px;border-
   .stats{grid-template-columns:1fr 1fr}
   .sk,.mini{grid-template-columns:1fr}
   .shots{grid-template-columns:1fr}
+  .proj{padding:24px}
   .logo{display:none}.nav ul{gap:14px;width:100%;justify-content:space-between}
   .scroll{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.ln{stroke-dashoffset:0}#intro{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.ln{stroke-dashoffset:0}#intro{display:none}}
 </style>
 </head>
-<body>
-<div id="intro" aria-hidden="true"><b id="introText">36.47M</b></div>
+<body class="nojs">
+<script>document.body.classList.remove('nojs')</script>
+<div id="intro" aria-hidden="true"><b id="introText">36.47M</b><small>Click to skip</small></div>
 
 <header>
   <div class="wrap nav">
@@ -144,7 +157,7 @@ dialog button{position:absolute;top:8px;right:8px;width:38px;height:38px;border-
       <li><a class="l" href="#skills">skills</a></li>
       <li><a class="l" href="#about">about</a></li>
       <li><a class="l" href="#contact">contact</a></li>
-      <li><button id="theme" aria-label="Switch between day and night mode">☾</button></li>
+      <li><button id="theme" type="button" aria-label="Switch to day mode">☾</button></li>
     </ul>
   </div>
 </header>
@@ -187,14 +200,14 @@ dialog button{position:absolute;top:8px;right:8px;width:38px;height:38px;border-
         </svg>
       </div></div>
     </div>
-    <div class="scroll">Scroll to discover<i></i></div>
+    <div class="scroll" aria-hidden="true">Scroll to discover<i></i></div>
   </div>
 
   <div class="stats rv">
-    <div class="stat"><b data-n="36.47" data-d="2" data-s="M">0</b><small>in sales analyzed (DataCo)</small></div>
-    <div class="stat"><b data-n="180" data-s="K">0</b><small>order rows modeled</small></div>
-    <div class="stat"><b data-n="96" data-s="K">0</b><small>delivered orders (Olist)</small></div>
-    <div class="stat"><b data-n="1000" data-c="1">0</b><small>books scraped with Python</small></div>
+    <div class="stat"><b data-n="36.47" data-d="2" data-s="M">36.47M</b><small>in sales analyzed (DataCo)</small></div>
+    <div class="stat"><b data-n="180" data-s="K">180K</b><small>order rows modeled</small></div>
+    <div class="stat"><b data-n="96" data-s="K">96K</b><small>delivered orders (Olist)</small></div>
+    <div class="stat"><b data-n="1000" data-c="1">1,000</b><small>books scraped with Python</small></div>
   </div>
 </div>
 
@@ -220,10 +233,10 @@ dialog button{position:absolute;top:8px;right:8px;width:38px;height:38px;border-
         </div>
       </div>
       <div class="shots">
-        <figure><button type="button" data-zoom="dataco-overview.jpg" aria-label="Enlarge DataCo overview screenshot"><img src="dataco-overview.jpg" alt="DataCo overview page with sales, profit, margin, orders and late delivery KPIs" loading="lazy"></button><figcaption>Overview: sales, profit, markets</figcaption></figure>
-        <figure><button type="button" data-zoom="dataco-delivery.jpg" aria-label="Enlarge DataCo delivery screenshot"><img src="dataco-delivery.jpg" alt="DataCo delivery page showing late delivery by region and shipping mode" loading="lazy"></button><figcaption>Delivery: late rate by region and shipping mode</figcaption></figure>
+        <figure><button type="button" data-img="dataco-overview.jpg" aria-label="Enlarge DataCo overview screenshot"><img data-img="dataco-overview.jpg" src="dataco-overview.jpg" alt="DataCo overview page with sales, profit, margin, orders and late delivery KPIs" loading="lazy"></button><figcaption>Overview: sales, profit, markets</figcaption></figure>
+        <figure><button type="button" data-img="dataco-delivery.jpg" aria-label="Enlarge DataCo delivery screenshot"><img data-img="dataco-delivery.jpg" src="dataco-delivery.jpg" alt="DataCo delivery page showing late delivery by region and shipping mode" loading="lazy"></button><figcaption>Delivery: late rate by region and shipping mode</figcaption></figure>
       </div>
-      <div class="btns">
+      <div class="btns" style="position:relative;z-index:1">
         <a class="btn p" href="https://app.powerbi.com/view?r=eyJrIjoiY2U2MjAzMmMtNzZmYy00MjkxLTlkMDgtNTQ1NzI5MzY0ZjYyIiwidCI6IjJiYjZlNWJjLWMxMDktNDdmYi05NDMzLWMxYzZmNGZhMzNmZiIsImMiOjl9&amp;embedImagePlaceholder=true&amp;pageName=858e5d6470bea5229d38" target="_blank" rel="noopener">Open the live dashboard</a>
         <a class="btn" href="https://github.com/Ahmed-noby-analytics/DataCo-Supply-Chain-Performance-Dashboard" target="_blank" rel="noopener">Read the full write-up</a>
       </div>
@@ -245,10 +258,10 @@ dialog button{position:absolute;top:8px;right:8px;width:38px;height:38px;border-
         </div>
       </div>
       <div class="shots">
-        <figure><button type="button" data-zoom="olist-sales.jpg" aria-label="Enlarge Olist sales screenshot"><img src="olist-sales.jpg" alt="Olist sales page with monthly sales, top categories and freight share by state" loading="lazy"></button><figcaption>Sales: monthly trend, categories, freight by state</figcaption></figure>
-        <figure><button type="button" data-zoom="olist-delivery.jpg" aria-label="Enlarge Olist delivery screenshot"><img src="olist-delivery.jpg" alt="Olist delivery page with late delivery trend and average rating by delay group" loading="lazy"></button><figcaption>Delivery: late rate and rating by delay group</figcaption></figure>
+        <figure><button type="button" data-img="olist-sales.jpg" aria-label="Enlarge Olist sales screenshot"><img data-img="olist-sales.jpg" src="olist-sales.jpg" alt="Olist sales page with monthly sales, top categories and freight share by state" loading="lazy"></button><figcaption>Sales: monthly trend, categories, freight by state</figcaption></figure>
+        <figure><button type="button" data-img="olist-delivery.jpg" aria-label="Enlarge Olist delivery screenshot"><img data-img="olist-delivery.jpg" src="olist-delivery.jpg" alt="Olist delivery page with late delivery trend and average rating by delay group" loading="lazy"></button><figcaption>Delivery: late rate and rating by delay group</figcaption></figure>
       </div>
-      <div class="btns">
+      <div class="btns" style="position:relative;z-index:1">
         <a class="btn p" href="https://app.powerbi.com/view?r=eyJrIjoiNWY1OTZiYTItNDgzYS00NzBlLWI2MmEtMWUxMmY1MjYwYTBkIiwidCI6IjJiYjZlNWJjLWMxMDktNDdmYi05NDMzLWMxYzZmNGZhMzNmZiIsImMiOjl9&amp;embedImagePlaceholder=true" target="_blank" rel="noopener">Open the live dashboard</a>
         <a class="btn" href="https://github.com/Ahmed-noby-analytics/Olist-Brazilian-E-Commerce" target="_blank" rel="noopener">Read the full write-up</a>
       </div>
@@ -307,55 +320,92 @@ dialog button{position:absolute;top:8px;right:8px;width:38px;height:38px;border-
 </main>
 <footer>© 2026 Ahmed Noby</footer>
 
-<dialog id="lb"><button type="button" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""></dialog>
+<dialog id="lb" aria-label="Screenshot preview"><button type="button" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""></dialog>
 
 <script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var NS='http://www.w3.org/2000/svg';
 function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* hero art */
+/* ---------- screenshots: try the folder "45/" first, then the root, then show a note ---------- */
+var IMG_PATHS=['','45/'];   /* add more folders here if you move the images */
+$$('img[data-img]').forEach(function(img){
+  var name=img.getAttribute('data-img'),i=1;
+  function tryNext(){
+    if(i>=IMG_PATHS.length){
+      var fig=img.closest('figure');if(fig)fig.classList.add('miss');
+      var b=img.closest('button');if(b){b.removeAttribute('aria-label');b.setAttribute('tabindex','-1');
+        if(!b.querySelector('.msg')){var s=document.createElement('span');s.className='msg';s.textContent='Screenshot not found: '+name;b.appendChild(s)}}
+      return;
+    }
+    img.src=IMG_PATHS[i++]+name;
+  }
+  img.addEventListener('error',tryNext);
+  if(img.complete&&img.naturalWidth===0&&img.getAttribute('src')){tryNext()}
+});
+
+/* ---------- hero art ---------- */
 var st=$('#stripes');for(var i=0;i<9;i++){el('line',{x1:30,x2:300,y1:52+i*9,y2:52+i*9},st)}
 var bars=$('#bars'),h=[50,80,64,104,88,126],cols=['#7b7bf2','#9b6cf2','#b05cf0','#7b7bf2','#2fd4c0','#b05cf0'];
 h.forEach(function(v,i){var r=el('rect',{x:140+i*44,y:238-v,width:30,height:v,rx:5,fill:cols[i],opacity:.9,'class':'bar'},bars);r.style.animationDelay=(.15*i)+'s'});
 var gr=$('#grid'),pal=['#21a366','#7b7bf2','#b05cf0','#2fd4c0','#1b1445'];
 for(var y=0;y<6;y++)for(var x=0;x<6;x++){var c=el('rect',{x:x*26,y:y*26,width:22,height:22,rx:3,fill:(x===0||y===0)?'#21a366':pal[(x*3+y*2)%5],opacity:(x===0||y===0)?1:.85,'class':'cell'},gr);c.style.animationDelay=((x+y)*.28)+'s'}
 
-/* tilt */
+/* ---------- tilt ---------- */
 var card=$('#card3d'),art=$('#art');
-if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+if(matchMedia('(hover:hover)').matches&&!reduce){
 art.addEventListener('mousemove',function(e){var r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg)'});
 art.addEventListener('mouseleave',function(){card.style.transform=''})}
 
-/* theme */
+/* ---------- theme (follows the device on first visit) ---------- */
 var root=document.documentElement,tb=$('#theme');
-function setTheme(t){root.setAttribute('data-theme',t);tb.textContent=t==='dark'?'☾':'☀';tb.setAttribute('aria-label',t==='dark'?'Switch to day mode':'Switch to night mode')}
+function setTheme(t){root.setAttribute('data-theme',t);tb.textContent=t==='dark'?'☾':'☀';tb.setAttribute('aria-label',t==='dark'?'Switch to day mode':'Switch to night mode');
+  var m=$('meta[name=theme-color]');if(m)m.setAttribute('content',t==='dark'?'#07060f':'#f6f5fc')}
 var saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
-setTheme(saved||'dark');
+setTheme(saved==='light'||saved==='dark'?saved:'dark');
 tb.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';setTheme(n);try{localStorage.setItem('theme',n)}catch(e){}});
 
-/* reveal + counters */
-function count(e){var n=parseFloat(e.dataset.n),d=parseInt(e.dataset.d||0),s=e.dataset.s||'',c=e.dataset.c,t0=null;
-function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1),v=n*(1-Math.pow(1-p,3));e.textContent=(c?Math.round(v).toLocaleString('en-US'):v.toFixed(d))+s;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+/* ---------- reveal + counters ---------- */
+function count(e){if(e.dataset.done)return;e.dataset.done=1;
+  var n=parseFloat(e.dataset.n),d=parseInt(e.dataset.d||0,10),s=e.dataset.s||'',c=e.dataset.c,t0=null;
+  if(reduce){e.textContent=(c?n.toLocaleString('en-US'):n.toFixed(d))+s;return}
+  function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1),v=n*(1-Math.pow(1-p,3));e.textContent=(c?Math.round(v).toLocaleString('en-US'):v.toFixed(d))+s;if(p<1)requestAnimationFrame(f)}
+  requestAnimationFrame(f)}
 var rv=$$('.rv');
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');$$('[data-n]',en.target).forEach(count);io.unobserve(en.target)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');$$('[data-n]',en.target).forEach(count);io.unobserve(en.target)}})},{threshold:.12});
+  rv.forEach(function(e){io.observe(e)})}
 else{rv.forEach(function(e){e.classList.add('in');$$('[data-n]',e).forEach(count)})}
 
-/* lightbox */
-var lb=$('#lb'),lbi=$('#lbi');
-$$('[data-zoom]').forEach(function(b){b.addEventListener('click',function(){lbi.src=b.dataset.zoom;lbi.alt=$('img',b).alt;if(lb.showModal)lb.showModal();else lb.setAttribute('open','')})});
-$('#lbx').addEventListener('click',function(){lb.close()});
-lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+/* ---------- active nav link ---------- */
+var links=$$('.nav a.l');
+if('IntersectionObserver' in window){
+  var so=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id=en.target.id;links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+  ['home','projects','skills','about','contact'].forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s)})}
 
-/* intro */
-var intro=$('#intro'),it=$('#introText');
-function end(){intro.classList.add('out');setTimeout(function(){intro.style.display='none'},800)}
+/* ---------- lightbox ---------- */
+var lb=$('#lb'),lbi=$('#lbi');
+$$('.shots button').forEach(function(b){b.addEventListener('click',function(){
+  var img=$('img',b);if(!img||b.parentNode.classList.contains('miss'))return;
+  lbi.src=img.currentSrc||img.src;lbi.alt=img.alt;
+  if(lb.showModal)lb.showModal();else lb.setAttribute('open','')})});
+$('#lbx').addEventListener('click',function(){lb.close?lb.close():lb.removeAttribute('open')});
+lb.addEventListener('click',function(e){if(e.target===lb){lb.close?lb.close():lb.removeAttribute('open')}});
+
+/* ---------- intro ---------- */
+var intro=$('#intro'),it=$('#introText'),done=false;
+function end(){if(done)return;done=true;document.body.classList.remove('lock');intro.classList.add('out');setTimeout(function(){intro.style.display='none'},800)}
 var seen=false;try{seen=sessionStorage.getItem('intro')}catch(e){}
-if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){intro.style.display='none'}
+if(seen||reduce){intro.style.display='none'}
 else{try{sessionStorage.setItem('intro','1')}catch(e){}
-var w=['36.47M','54.8%','96K','4.3★','1.7★','180K','95.3%'],k=0,iv=setInterval(function(){k++;if(k<w.length){it.textContent=w[k]}else{clearInterval(iv);it.textContent='AHMED NOBY';it.className='name';setTimeout(end,900)}},170);
-intro.addEventListener('click',function(){clearInterval(iv);end()})}
+  document.body.classList.add('lock');
+  var w=['36.47M','54.8%','96K','4.3★','1.7★','180K','95.3%'],k=0,iv=setInterval(function(){k++;if(k<w.length){it.textContent=w[k]}else{clearInterval(iv);it.textContent='AHMED NOBY';it.className='name';setTimeout(end,900)}},170);
+  function skip(){clearInterval(iv);end()}
+  intro.addEventListener('click',skip);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Enter'||e.key===' ')skip()});
+  setTimeout(skip,6000)}
 })();
 </script>
 </body>
