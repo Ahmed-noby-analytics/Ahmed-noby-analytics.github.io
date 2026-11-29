@@ -410,5 +410,28 @@ else{try{sessionStorage.setItem('intro','1')}catch(e){}
   setTimeout(skip,6000)}
 })();
 </script>
+  <script>
+(function(){
+var NS='ahmed-noby-analytics-portfolio',KEY='visits';
+var st=document.createElement('style');
+st.textContent='#vc{position:fixed;top:74px;left:14px;z-index:40;display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--tx);font-size:13px;line-height:1.2}#vc b{font-weight:700;color:var(--a)}#vc i{width:8px;height:8px;border-radius:50%;background:var(--a3);box-shadow:0 0 0 0 var(--a3);animation:vcp 2s infinite}@keyframes vcp{70%{box-shadow:0 0 0 8px transparent}}@media(max-width:860px){#vc{top:70px;left:10px;padding:5px 11px;font-size:12px}}';
+document.head.appendChild(st);
+var box=document.createElement('div');
+box.id='vc';box.style.display='none';box.setAttribute('aria-label','Number of visitors');
+box.innerHTML='<i></i><span><b id="vcn">0</b> visitors</span>';
+document.body.appendChild(box);
+var counted=false;try{counted=localStorage.getItem('vc_counted')==='1'}catch(e){}
+var url='https://api.counterapi.dev/v1/'+NS+'/'+KEY+(counted?'':'/up');
+fetch(url).then(function(r){return r.json()}).then(function(d){
+  var n=Number(d&&(d.count!==undefined?d.count:d.value));
+  if(!isFinite(n))return;
+  try{localStorage.setItem('vc_counted','1')}catch(e){}
+  var out=document.getElementById('vcn'),t0=null;
+  box.style.display='';
+  function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1200,1);out.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)}
+  requestAnimationFrame(f);
+}).catch(function(){});
+})();
+</script>
 </body>
 </html>
