@@ -262,9 +262,9 @@ dialog button:hover{transform:scale(1.1)}
         </div>
       </div>
       <div class="shots three">
-        <figure><button type="button" aria-label="Enlarge DataCo category screenshot"><img data-img="category-diagnosis.png" src="45/category-diagnosis.png" alt="DataCo category page with sales and profit by product category" loading="lazy"></button><figcaption>Category diagnosis: sales and profit by product category</figcaption></figure>
-        <figure><button type="button" aria-label="Enlarge DataCo overview screenshot"><img data-img="overview.png" src="45/overview.png" alt="DataCo overview page with sales, profit, margin, orders and late delivery KPIs" loading="lazy"></button><figcaption>Overview: sales, profit, markets</figcaption></figure>
-        <figure><button type="button" aria-label="Enlarge DataCo welcome screenshot"><img data-img="welcome.png" src="45/welcome.png" alt="DataCo welcome page that introduces the dashboard and its pages" loading="lazy"></button><figcaption>Welcome: start page and navigation</figcaption></figure>
+        <figure><button type="button" aria-label="Enlarge DataCo category screenshot"><img data-img="category-diagnosis.png" src="45/category-diagnosis.png" alt="DataCo category page with sales and profit by product category"></button><figcaption>Category diagnosis: sales and profit by product category</figcaption></figure>
+        <figure><button type="button" aria-label="Enlarge DataCo overview screenshot"><img data-img="overview.png" src="45/overview.png" alt="DataCo overview page with sales, profit, margin, orders and late delivery KPIs"></button><figcaption>Overview: sales, profit, markets</figcaption></figure>
+        <figure><button type="button" aria-label="Enlarge DataCo welcome screenshot"><img data-img="welcome.png" src="45/welcome.png" alt="DataCo welcome page that introduces the dashboard and its pages"></button><figcaption>Welcome: start page and navigation</figcaption></figure>
       </div>
       <div class="btns">
         <a class="btn p" href="https://app.powerbi.com/view?r=eyJrIjoiY2U2MjAzMmMtNzZmYy00MjkxLTlkMDgtNTQ1NzI5MzY0ZjYyIiwidCI6IjJiYjZlNWJjLWMxMDktNDdmYi05NDMzLWMxYzZmNGZhMzNmZiIsImMiOjl9&amp;embedImagePlaceholder=true&amp;pageName=858e5d6470bea5229d38" target="_blank" rel="noopener">Open the live dashboard</a>
@@ -288,8 +288,8 @@ dialog button:hover{transform:scale(1.1)}
         </div>
       </div>
       <div class="shots">
-        <figure><button type="button" aria-label="Enlarge Olist sales screenshot"><img data-img="olist-sales.jpg" src="45/olist-sales.jpg" alt="Olist sales page with monthly sales, top categories and freight share by state" loading="lazy"></button><figcaption>Sales: monthly trend, categories, freight by state</figcaption></figure>
-        <figure><button type="button" aria-label="Enlarge Olist delivery screenshot"><img data-img="olist-delivery.jpg" src="45/olist-delivery.jpg" alt="Olist delivery page with late delivery trend and average rating by delay group" loading="lazy"></button><figcaption>Delivery: late rate and rating by delay group</figcaption></figure>
+        <figure><button type="button" aria-label="Enlarge Olist sales screenshot"><img data-img="olist-sales.jpg" src="45/olist-sales.jpg" alt="Olist sales page with monthly sales, top categories and freight share by state"></button><figcaption>Sales: monthly trend, categories, freight by state</figcaption></figure>
+        <figure><button type="button" aria-label="Enlarge Olist delivery screenshot"><img data-img="olist-delivery.jpg" src="45/olist-delivery.jpg" alt="Olist delivery page with late delivery trend and average rating by delay group"></button><figcaption>Delivery: late rate and rating by delay group</figcaption></figure>
       </div>
       <div class="btns">
         <a class="btn p" href="https://app.powerbi.com/view?r=eyJrIjoiNWY1OTZiYTItNDgzYS00NzBlLWI2MmEtMWUxMmY1MjYwYTBkIiwidCI6IjJiYjZlNWJjLWMxMDktNDdmYi05NDMzLWMxYzZmNGZhMzNmZiIsImMiOjl9&amp;embedImagePlaceholder=true" target="_blank" rel="noopener">Open the live dashboard</a>
@@ -381,7 +381,7 @@ $$('img[data-img]').forEach(function(img){
     img.src=IMG_PATHS[i++]+name;
   }
   img.addEventListener('error',tryNext);
-  if(img.complete&&img.naturalWidth===0&&img.getAttribute('src')){tryNext()}
+  if(img.complete&&img.naturalWidth===0){tryNext()}
 });
 
 /* ---------- hero art ---------- */
